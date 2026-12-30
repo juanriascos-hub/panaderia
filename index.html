@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Panadería en dos estilos</title>
+<meta name="claude:search" content="Página de ejemplo de una panadería inventada, mostrada en dos estilos para comparar: uno sencillo, en tinta azul sobre blanco, y uno llamativo, con carteles de colores y panes que llegan rodando. Se cambia de uno a otro con los dos botones de arriba. Sirve de muestra de sitio web o landing para un local de barrio.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/pandebono-s.webp">
+<style>
+html, body { height: 100%; }
+body { margin: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden; background: #fff; color: #000; color-scheme: light; font: 600 20px/24px system-ui, sans-serif; }
+nav { display: flex; justify-content: center; gap: 4px; padding: 4px; border-bottom: 1px solid #ddd; }
+nav a { flex: 1; max-width: 240px; padding: 18px 8px; border: 2px solid #000; border-radius: 8px; color: inherit; text-align: center; text-decoration: none; }
+nav a[aria-current] { background: #000; color: #fff; }
+nav a:focus-visible { outline: 3px solid #0038D1; outline-offset: -3px; }
+iframe { width: 100%; height: 100%; border: 0; }
+[data-ver=llamativa] #sencilla, body:not([data-ver=llamativa]) #llamativa { display: none; }
+#llamativa { background: #0038D1; }
+</style>
+</head>
+<body>
+<nav aria-label="Estilo de la página"><a href="#sencilla" aria-current="true">Sencilla</a><a href="#llamativa">Llamativa</a></nav>
+<iframe id="sencilla" src="sencilla.html" title="Panadería en versión sencilla"></iframe>
+<iframe id="llamativa" src="llamativa.html" title="Panadería en versión llamativa" loading="lazy"></iframe>
+<script>
+  const ver = v => {
+    document.body.dataset.ver = v;
+    document.querySelectorAll('nav a').forEach(a => a.hash === '#' + v ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  const segunEnlace = () => ver(location.hash === '#llamativa' ? 'llamativa' : 'sencilla'); // …/#llamativa abre directo esa versión
+  document.querySelector('nav').addEventListener('click', e => e.target.hash && ver(e.target.hash.slice(1)));
+  addEventListener('hashchange', segunEnlace);
+  segunEnlace();
+</script>
+</body>
+</html>

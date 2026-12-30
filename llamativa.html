@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Panadería Cinco y Media</title>
+<meta name="description" content="Pandebono, pan aliñado, buñuelo, almojábana y roscón en Cali. Abrimos todos los días a las 5:30 a.m. Pida por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/pandebono-s.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chango&family=Solway:wght@500&display=swap">
+<style>
+/* Un cartel por hora. El último cero de cada hora es el pan que sale a esa hora. */
+:root { --azul: #0038D1; --rosado: #FF8CC0; --rojo: #E0240F; --celeste: #8ED1FF; --amarillo: #FFD21A; --noche: #0A1A5C; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+body { background: var(--azul); color: #fff; color-scheme: light; font: 500 17px/1.45 Solway, Rockwell, Georgia, serif; }
+h1, h2, .marca, .precio { font-family: Chango, "Arial Black", sans-serif; font-weight: 400; line-height: 1.08; text-wrap: balance; }
+h1, h2 { font-size: clamp(30px, 3.6vw, 50px); }
+p { text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.cartel { --fondo: var(--azul); --num: var(--rosado); --texto: #fff; position: relative; overflow: clip; container-type: inline-size; padding: 28px max(16px, 3.4vw); background: var(--fondo); color: var(--texto); }
+.rosado { --fondo: var(--rosado); --num: var(--rojo); --texto: var(--noche); }
+.celeste { --fondo: var(--celeste); --num: var(--azul); --texto: var(--noche); }
+.rojo { --fondo: var(--rojo); --num: var(--rosado); }
+.amarillo { --fondo: var(--amarillo); --num: var(--rojo); --texto: var(--noche); }
+
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 24px; border-radius: 6px; background: var(--texto); color: var(--fondo); font-size: 18px; text-decoration: none; transition: opacity .15s; }
+.boton:hover { opacity: .86; }
+.azul .boton, header .boton { background: var(--amarillo); color: var(--noche); }
+
+/* Estrella de cartulina con el precio, como en las tiendas */
+.precio { position: absolute; top: 0; right: 0; display: grid; place-items: center; width: 128px; aspect-ratio: 1; background: var(--amarillo); color: var(--noche); font-size: 18px; rotate: -9deg; clip-path: polygon(50% 0, 57.9% 10.3%, 69.1% 3.8%, 72.5% 16.3%, 85.4% 14.6%, 83.7% 27.5%, 96.2% 30.9%, 89.7% 42.1%, 100% 50%, 89.7% 57.9%, 96.2% 69.1%, 83.7% 72.5%, 85.4% 85.4%, 72.5% 83.7%, 69.1% 96.2%, 57.9% 89.7%, 50% 100%, 42.1% 89.7%, 30.9% 96.2%, 27.5% 83.7%, 14.6% 85.4%, 16.3% 72.5%, 3.8% 69.1%, 10.3% 57.9%, 0 50%, 10.3% 42.1%, 3.8% 30.9%, 16.3% 27.5%, 14.6% 14.6%, 27.5% 16.3%, 30.9% 3.8%, 42.1% 10.3%); }
+.amarillo .precio { background: var(--azul); color: #fff; }
+
+/* La hora: dos filas en el celular, una sola en el cartel grande del computador */
+.reloj { position: relative; }
+.hora { display: grid; grid-template-columns: auto 1fr; align-items: center; font: 400 47cqw/.8 Chango, "Arial Black", sans-serif; color: var(--num); letter-spacing: -.03em; user-select: none; }
+.hora span:first-child { grid-column: 1 / -1; }
+.pan { position: relative; display: block; width: 1.12em; aspect-ratio: 1; margin: -.16em 0; isolation: isolate; }
+.pan::before { content: ""; position: absolute; inset: -30.8%; z-index: -1; background: var(--s) center / 100% no-repeat; }
+.pan img { display: block; width: 100%; height: 100%; }
+
+header { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; height: 72px; padding-inline: max(16px, 3.4vw); }
+.marca { padding-block: 11px; font-size: 21px; text-decoration: none; }
+header .boton { min-height: 44px; padding: 0 18px; font-size: 17px; }
+
+.inicio { padding-top: 8px; overflow: visible; overflow-x: clip; }
+.datos { position: relative; z-index: 1; display: grid; gap: 18px; margin-top: 28px; }
+.datos > div { display: grid; gap: 18px; }
+.datos .boton { justify-self: start; }
+
+.dia { display: grid; }
+.dia .reloj { margin-top: 20px; }
+.pie { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 24px; }
+
+footer { padding: 24px max(16px, 3.4vw) 40px; font-size: 14px; }
+
+@media (min-width: 760px) {
+  .dia { grid-template-columns: 1fr 1fr; }
+  .cartel { padding-block: 40px; }
+  .dia .hora { font-size: 42cqw; }
+  .grande .hora { grid-template-columns: auto auto 1fr; margin-top: max(0px, .16em - var(--techo, 24px)); font-size: min(30.5cqw, 62svh); }
+  .grande .hora span:first-child { grid-column: auto; }
+  .grande .datos { grid-template-columns: 1fr 1fr; gap: 24px 5vw; margin-top: 76px; }
+  .inicio { --techo: 64px; padding-top: 0; }
+  .datos p { font-size: clamp(17px, 1.25vw, 22px); }
+}
+@media (min-width: 1100px) { .precio { width: 176px; font-size: 25px; } }
+
+/* El pan entra rodando desde la derecha hasta quedar en su puesto */
+@keyframes llega { from { translate: var(--lejos) 0; } }
+@keyframes rueda { from { rotate: var(--vuelta); } }
+@media (prefers-reduced-motion: no-preference) {
+  .inicio .pan { --lejos: 110vw; --vuelta: 250deg; }
+  .inicio .lista { animation: llega 1.3s cubic-bezier(.2, .75, .25, 1); }
+  .inicio .lista img { animation: rueda 1.3s cubic-bezier(.2, .75, .25, 1); }
+  @media (scripting: enabled) { .inicio .pan:not(.lista) { visibility: hidden; } }
+  @supports (animation-timeline: view()) {
+    .rodante { --lejos: 120%; --vuelta: 137deg; }
+    .rodante, .rodante img { animation: llega linear both; animation-timeline: view(); animation-range: entry 10% cover 36%; }
+    .rodante img { animation-name: rueda; }
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio">Cinco y Media</a>
+  <a class="boton" data-pide="hacer un pedido" href="https://wa.me/" target="_blank" rel="noopener">Pedir</a>
+</header>
+
+<main>
+  <section class="cartel azul grande inicio" id="inicio">
+    <div class="reloj">
+      <div class="hora" aria-hidden="true"><span>5:</span><span>3</span><span class="pan" style="--s: url(img/pandebono-sombra.webp)"><img src="img/pandebono.webp" width="960" height="960" alt="" fetchpriority="high"></span></div>
+      <span class="precio">$2.000</span>
+    </div>
+    <div class="datos">
+      <h1>El pandebono sale a las cinco y media</h1>
+      <div>
+        <p>Después siguen el pan aliñado, el buñuelo, la almojábana y el roscón. Pida por WhatsApp y recójalo caliente.</p>
+        <a class="boton" data-pide="hacer un pedido" href="https://wa.me/" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <p id="aviso">Abierto todos los días de 5:30 a.m. a 8:30 p.m.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="dia">
+    <article class="cartel rosado">
+      <h2>Pan aliñado</h2>
+      <div class="reloj">
+        <div class="hora" aria-hidden="true"><span>6:</span><span>3</span><span class="pan rodante" style="--s: url(img/alinado-sombra.webp)"><img src="img/alinado.webp" width="800" height="800" alt="" loading="lazy"></span></div>
+        <span class="precio">$7.000</span>
+      </div>
+      <div class="pie"><p>Sale a las 6:30 a.m.</p><a class="boton" data-pide="pedir pan aliñado" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Pedir pan aliñado">Pedir</a></div>
+    </article>
+    <article class="cartel celeste">
+      <h2>Buñuelo</h2>
+      <div class="reloj">
+        <div class="hora" aria-hidden="true"><span>7:</span><span>0</span><span class="pan rodante" style="--s: url(img/bunuelo-sombra.webp)"><img src="img/bunuelo.webp" width="800" height="800" alt="" loading="lazy"></span></div>
+        <span class="precio">$1.800</span>
+      </div>
+      <div class="pie"><p>Sale a las 7:00 a.m.</p><a class="boton" data-pide="pedir buñuelos" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Pedir buñuelos">Pedir</a></div>
+    </article>
+    <article class="cartel rojo">
+      <h2>Almojábana</h2>
+      <div class="reloj">
+        <div class="hora" aria-hidden="true"><span>9:</span><span>0</span><span class="pan rodante" style="--s: url(img/almojabana-sombra.webp)"><img src="img/almojabana.webp" width="800" height="800" alt="" loading="lazy"></span></div>
+        <span class="precio">$2.500</span>
+      </div>
+      <div class="pie"><p>Sale a las 9:00 a.m.</p><a class="boton" data-pide="pedir almojábanas" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Pedir almojábanas">Pedir</a></div>
+    </article>
+    <article class="cartel amarillo">
+      <h2>Roscón</h2>
+      <div class="reloj">
+        <div class="hora" aria-hidden="true"><span>4:</span><span>0</span><span class="pan rodante" style="--s: url(img/roscon-sombra.webp)"><img src="img/roscon.webp" width="800" height="800" alt="" loading="lazy"></span></div>
+        <span class="precio">$3.500</span>
+      </div>
+      <div class="pie"><p>Sale a las 4:00 p.m.</p><a class="boton" data-pide="pedir roscón" href="https://wa.me/" target="_blank" rel="noopener" aria-label="Pedir roscón">Pedir</a></div>
+    </article>
+  </div>
+
+  <section class="cartel azul grande" id="cierre">
+    <div class="reloj">
+      <div class="hora" aria-hidden="true"><span>8:</span><span>3</span><span class="pan rodante" style="--s: url(img/cafe-sombra.webp)"><img src="img/cafe.webp" width="800" height="800" alt="" loading="lazy"></span></div>
+      <span class="precio">$2.500</span>
+    </div>
+    <div class="datos">
+      <h2>Cerramos a las ocho y media</h2>
+      <div>
+        <p>Café con leche todo el día.</p>
+        <a class="boton" data-pide="pedir café con leche" href="https://wa.me/" target="_blank" rel="noopener">Pedir café con leche</a>
+        <p>Abrimos todos los días, también domingos y festivos, desde las 5:30 a.m.</p>
+        <p>Estamos en la esquina del parque, en Cali. <a href="https://www.google.com/maps/search/?api=1&amp;query=Cali%2C%20Valle%20del%20Cauca" target="_blank" rel="noopener">Cómo llegar</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Página de ejemplo. El negocio, los precios y las imágenes son inventados.</footer>
+<script src="datos.js"></script>
+<script>
+  // Rueda cuando la imagen ya cargó, para que no aparezca de golpe
+  const pan = document.querySelector('.inicio .pan');
+  pan.firstElementChild.decode().catch(() => {}).then(() => pan.classList.add('lista'));
+</script>
+</body>
+</html>

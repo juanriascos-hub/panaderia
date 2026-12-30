@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<title>Panadería Cinco y Media</title>
+<meta name="description" content="Pandebono, pan aliñado, buñuelo, almojábana y roscón en Cali. Abrimos todos los días a las 5:30 a.m. Pida por WhatsApp.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="img/pandebono-s.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Solway:wght@400;500&display=swap">
+<style>
+/* Una sola tinta azul sobre blanco. El único otro color es el del pan. */
+:root { --tinta: #0038D1; }
+* { box-sizing: border-box; margin: 0; min-width: 0; }
+body { background: #fff; color: var(--tinta); color-scheme: light; font: 400 17px/1.5 Solway, Rockwell, Georgia, serif; }
+main { overflow-x: clip; }
+header, section, footer { max-width: 1240px; margin-inline: auto; padding-inline: max(20px, 4vw); }
+a { color: inherit; text-underline-offset: .25em; }
+a:focus-visible { outline: 3px solid var(--tinta); outline-offset: 4px; border-radius: 4px; }
+h1, h2 { font-weight: 500; line-height: 1.1; letter-spacing: -.01em; text-wrap: balance; }
+h1 { font-size: clamp(34px, 4.6vw, 60px); }
+h2 { font-size: clamp(28px, 3.2vw, 42px); }
+p { text-wrap: pretty; }
+
+header { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+header a { padding-block: 10px; }
+header a:first-child { font-size: 20px; font-weight: 500; text-decoration: none; }
+
+/* El pan y su sombra van en imágenes separadas */
+.pan { position: relative; display: block; aspect-ratio: 1; isolation: isolate; }
+.pan::before { content: ""; position: absolute; inset: -30.8%; z-index: -1; background: var(--s) center / 100% no-repeat; }
+.pan img { display: block; width: 100%; height: 100%; }
+
+.inicio { display: grid; gap: 28px; padding-bottom: 96px; }
+.inicio .pan { width: min(76vw, 42svh); margin: 4px auto 12px; order: -1; }
+.inicio p { max-width: 34em; margin-top: 16px; }
+.boton { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-top: 24px; padding: 0 28px; border-radius: 12px; background: var(--tinta); color: #fff; font-size: 18px; font-weight: 500; text-decoration: none; transition: background-color .15s; }
+.boton:hover { background: #002796; }
+
+.horno { list-style: none; padding: 0; margin-top: 36px; display: grid; gap: 28px; }
+.horno a { display: grid; grid-template-columns: 88px 1fr auto; gap: 2px 16px; text-decoration: none; }
+.horno .pan { grid-row: 1 / 3; }
+.horno b { font-size: 19px; font-weight: 500; align-self: end; line-height: 1.25; }
+.horno b + b, .horno u { text-align: right; }
+.horno u { text-underline-offset: .25em; }
+.horno a:hover u { text-decoration-thickness: 2px; }
+
+.cierre { padding-block: 112px 96px; }
+.cierre p { font-size: clamp(19px, 1.8vw, 22px); margin-top: 16px; }
+footer { padding-bottom: 40px; font-size: 14px; }
+
+@media (min-width: 760px) {
+  header { height: 88px; }
+  .inicio { grid-template-columns: 1fr 1fr; gap: 6vw; align-items: center; min-height: min(calc(100svh - 88px), 780px); padding-bottom: 32px; }
+  .inicio p { margin-top: 24px; }
+  .inicio + section { padding-top: 96px; }
+  .inicio .pan { order: 0; width: min(100%, 68svh, 580px); }
+  .horno { grid-template-columns: repeat(3, 1fr); gap: 72px 64px; margin-top: 56px; }
+  .horno a { grid-template-columns: 1fr auto; gap: 4px 16px; }
+  .horno .pan { grid-area: auto / 1 / auto / 3; width: min(100%, 248px); margin-bottom: 28px; }
+  .horno b { font-size: 22px; }
+  .cierre { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; align-items: start; padding-block: 160px 128px; }
+  .cierre p:first-child { margin-top: 0; }
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="#inicio">Cinco y Media</a>
+  <a href="#cierre">Horario y dirección</a>
+</header>
+
+<main>
+  <section class="inicio" id="inicio">
+    <div>
+      <h1>El pandebono sale a las cinco y media</h1>
+      <p>Después siguen el pan aliñado, el buñuelo, la almojábana y el roscón. Pida por WhatsApp y recójalo caliente.</p>
+      <a class="boton" data-pide="hacer un pedido" href="https://wa.me/" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+      <p id="aviso">Abierto todos los días de 5:30 a.m. a 8:30 p.m.</p>
+    </div>
+    <span class="pan" style="--s: url(img/pandebono-sombra.webp)"><img src="img/pandebono.webp" width="960" height="960" alt="Pandebono en rosca, dorado y tostado, visto desde arriba" fetchpriority="high"></span>
+  </section>
+
+  <section>
+    <h2>A qué hora sale cada uno</h2>
+    <ul class="horno">
+      <li><a data-pide="pedir pandebono" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/pandebono-sombra.webp)"><img src="img/pandebono-s.webp" srcset="img/pandebono-s.webp 360w, img/pandebono.webp 960w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Pandebono</b> <b>$2.000</b> <span>5:30 a.m.</span> <u>Pedir</u></a></li>
+      <li><a data-pide="pedir pan aliñado" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/alinado-sombra.webp)"><img src="img/alinado-s.webp" srcset="img/alinado-s.webp 360w, img/alinado.webp 800w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Pan aliñado</b> <b>$7.000</b> <span>6:30 a.m.</span> <u>Pedir</u></a></li>
+      <li><a data-pide="pedir buñuelos" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/bunuelo-sombra.webp)"><img src="img/bunuelo-s.webp" srcset="img/bunuelo-s.webp 360w, img/bunuelo.webp 800w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Buñuelo</b> <b>$1.800</b> <span>7:00 a.m.</span> <u>Pedir</u></a></li>
+      <li><a data-pide="pedir almojábanas" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/almojabana-sombra.webp)"><img src="img/almojabana-s.webp" srcset="img/almojabana-s.webp 360w, img/almojabana.webp 800w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Almojábana</b> <b>$2.500</b> <span>9:00 a.m.</span> <u>Pedir</u></a></li>
+      <li><a data-pide="pedir roscón" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/roscon-sombra.webp)"><img src="img/roscon-s.webp" srcset="img/roscon-s.webp 360w, img/roscon.webp 800w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Roscón</b> <b>$3.500</b> <span>4:00 p.m.</span> <u>Pedir</u></a></li>
+      <li><a data-pide="pedir café con leche" href="https://wa.me/" target="_blank" rel="noopener"><span class="pan" style="--s: url(img/cafe-sombra.webp)"><img src="img/cafe-s.webp" srcset="img/cafe-s.webp 360w, img/cafe.webp 800w" sizes="(min-width: 760px) 248px, 88px" alt="" loading="lazy"></span><b>Café con leche</b> <b>$2.500</b> <span>Todo el día</span> <u>Pedir</u></a></li>
+    </ul>
+  </section>
+
+  <section class="cierre" id="cierre">
+    <h2>Cerramos a las ocho y media</h2>
+    <div>
+      <p>Abrimos todos los días, también domingos y festivos, desde las 5:30 a.m.</p>
+      <p>Estamos en la esquina del parque, en Cali. <a href="https://www.google.com/maps/search/?api=1&amp;query=Cali%2C%20Valle%20del%20Cauca" target="_blank" rel="noopener">Cómo llegar</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>Página de ejemplo. El negocio, los precios y las imágenes son inventados.</footer>
+<script src="datos.js"></script>
+</body>
+</html>
